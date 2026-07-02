@@ -1,0 +1,6 @@
+The user has shared an image.
+
+User's question or comment about this image:
+{{USER_MESSAGE}}
+
+Please analyze the image and respond to the user's question. If no specific question was asked, describe what you see in the image.

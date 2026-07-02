@@ -1,0 +1,12 @@
+The user has shared a video for analysis.
+
+Audio transcript from the video:
+{{TRANSCRIPT}}
+
+Visual descriptions of key frames from the video:
+{{FRAME_DESCRIPTIONS}}
+
+User's question or comment about this video:
+{{USER_MESSAGE}}
+
+Please analyze the video content comprehensively, addressing the user's question if one was provided. If no specific question was asked, provide a helpful summary of what the video contains.

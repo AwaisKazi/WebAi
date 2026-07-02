@@ -1,0 +1,90 @@
+/* ── Thinking Panel ── */
+.thinking-panel {
+    margin: 0 20px 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: rgba(79, 140, 255, 0.05);
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.thinking-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-secondary);
+    user-select: none;
+    transition: background 0.15s;
+}
+
+.thinking-header:hover {
+    background: rgba(79, 140, 255, 0.08);
+}
+
+.thinking-header .collapse-icon {
+    font-size: 10px;
+    transition: transform 0.2s;
+}
+
+.thinking-panel.collapsed .thinking-content {
+    display: none;
+}
+
+.thinking-panel.collapsed .collapse-icon {
+    transform: rotate(-90deg);
+}
+
+.thinking-content {
+    padding: 10px 14px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 200px;
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    opacity: 0.85;
+}
+
+/* Animated dots during active thinking */
+.thinking-active .thinking-header span:first-child::after {
+    content: '';
+    display: inline-block;
+    animation: thinking-dots 1.5s infinite;
+    width: 18px;
+    text-align: left;
+}
+
+@keyframes thinking-dots {
+    0%   { content: ''; }
+    25%  { content: '.'; }
+    50%  { content: '..'; }
+    75%  { content: '...'; }
+    100% { content: ''; }
+}
+
+/* Thinking pulse effect on the header */
+.thinking-panel.streaming {
+    border-color: rgba(79, 140, 255, 0.3);
+    box-shadow: 0 0 12px rgba(79, 140, 255, 0.08);
+}
+
+/* Dot animation pseudo-element */
+.thinking-panel.streaming .thinking-header span:first-child {
+    animation: thinking-glow 2s ease-in-out infinite;
+}
+
+@keyframes thinking-glow {
+    0%, 100% { color: var(--text-secondary); }
+    50% { color: #7aa2ff; }
+}
+
+/* ── Thinking elapsed timer ── */
+#thinking-elapsed {
+    font-variant-numeric: tabular-nums;
+}

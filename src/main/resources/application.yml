@@ -1,0 +1,75 @@
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 30m
+  tomcat:
+    max-swallow-size: 100MB
+    max-http-form-post-size: 100MB
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 55MB
+      file-size-threshold: 2KB
+  web:
+    resources:
+      static-locations: classpath:/static/
+      cache:
+        period: 3600
+
+webai:
+  # ── Anthropic (Claude) ──
+  anthropic:
+    api-key: ${ANTHROPIC_API_KEY:}
+    base-url: https://api.anthropic.com
+    api-version: "2023-06-01"
+    default-model: claude-sonnet-4-6
+    max-tokens: 4096
+    thinking:
+      enabled: true
+      budget-tokens: 4000
+
+  # ── OpenAI ──
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+    base-url: https://api.openai.com
+    default-model: gpt-4o
+    max-tokens: 4096
+
+  # ── DeepSeek ──
+  deepseek:
+    api-key: ${DEEPSEEK_API_KEY:}
+    base-url: https://api.deepseek.com
+    default-model: deepseek-v4-flash
+    max-tokens: 4096
+
+  # ── Global defaults ──
+  default-provider: deepseek
+
+  session:
+    max-history: 50
+    inactivity-timeout-min: 60
+    cleanup-interval-min: 5
+
+  media:
+    upload-dir: uploads
+    max-file-size: 50MB
+    image:
+      max-dimension: 2048
+      quality: 0.85
+    video:
+      max-duration-sec: 300
+      max-keyframes: 5
+    audio:
+      max-duration-sec: 120
+
+  prompt:
+    system-file: prompts/system-core.txt
+    templates-dir: prompts/templates
+
+logging:
+  level:
+    com.webai: DEBUG
+    org.springframework.web: INFO
